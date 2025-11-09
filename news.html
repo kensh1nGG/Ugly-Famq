@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>О семье - Ugly Family | Majestic RP</title>
+    <!-- Подключение стилей Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Подключение пользовательских стилей проекта -->
+    <link href="styles/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Ссылка для пропуска навигации -->
+    <a href="#main-content" class="skip-link visually-hidden-focusable">Перейти к основному содержимому</a>
+    
+    <!-- Шапка сайта: навигация и кнопки авторизации/темы -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Основная навигация">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="./index.html">
+                <i class="bi bi-fire text-danger me-2"></i>
+                UGLY FAMILY
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./index.html">
+                            <i class="bi bi-house-door me-1"></i>Главная
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="./about.html">
+                            <i class="bi bi-people me-1"></i>О семье
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./news.html">
+                            <i class="bi bi-newspaper me-1"></i>Новости
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./contacts.html">
+                            <i class="bi bi-telephone me-1"></i>Контакты
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="navbar-nav">
+                    <div class="theme-toggle-wrapper me-2">
+                        <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Переключить тему оформления" title="Переключить тему">
+                            <i class="bi bi-moon-fill" aria-hidden="true"></i>
+                            <span class="visually-hidden">Переключить тему</span>
+                        </button>
+                    </div>
+                    <div id="authButtons">
+                        <button class="btn btn-danger" onclick="showAuthModal()" aria-label="Открыть окно входа в систему">
+                            <i class="bi bi-person me-1" aria-hidden="true"></i>
+                            <span>Войти</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Модальное окно авторизации/регистрации -->
+    <div class="modal fade" id="authModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="authModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="authModalLabel" class="modal-title h5">Вход в семью Ugly</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть диалоговое окно авторизации"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" id="authTabs" role="tablist" aria-label="Выбор типа авторизации">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#loginTab" 
+                                    type="button" role="tab" aria-controls="loginTab" aria-selected="true">
+                                Вход
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#registerTab" 
+                                    type="button" role="tab" aria-controls="registerTab" aria-selected="false">
+                                Регистрация
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="loginTab" role="tabpanel" aria-labelledby="login-tab">
+                            <form id="loginForm" aria-label="Форма входа">
+                                <fieldset>
+                                    <legend class="visually-hidden">Данные для входа</legend>
+                                    <div class="mb-3">
+                                        <label for="loginUsername" class="form-label">Логин</label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="loginUsername" 
+                                            name="loginUsername"
+                                            required 
+                                            aria-required="true"
+                                            aria-describedby="loginUsername-hint"
+                                            autocomplete="username">
+                                        <small id="loginUsername-hint" class="form-text visually-hidden">
+                                            Введите ваш логин для входа в систему
+                                        </small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="loginPassword" class="form-label">Пароль</label>
+                                        <input 
+                                            type="password" 
+                                            class="form-control" 
+                                            id="loginPassword" 
+                                            name="loginPassword"
+                                            required 
+                                            aria-required="true"
+                                            aria-describedby="loginPassword-hint"
+                                            autocomplete="current-password">
+                                        <small id="loginPassword-hint" class="form-text visually-hidden">
+                                            Введите ваш пароль
+                                        </small>
+                                    </div>
+                                    <button type="submit" class="btn btn-danger w-100" aria-label="Войти в семью Ugly">
+                                        <span>Войти в семью</span>
+                                    </button>
+                                </fieldset>
+                            </form>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="registerTab" role="tabpanel" aria-labelledby="register-tab">
+                            <form id="registerForm" aria-label="Форма регистрации">
+                                <fieldset>
+                                    <legend class="visually-hidden">Данные для регистрации</legend>
+                                    <div class="mb-3">
+                                        <label for="regUsername" class="form-label">
+                                            Логин 
+                                            <span class="text-danger" aria-label="обязательное поле">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            class="form-control" 
+                                            id="regUsername" 
+                                            name="regUsername"
+                                            required 
+                                            aria-required="true"
+                                            aria-describedby="regUsername-hint"
+                                            autocomplete="username">
+                                        <small id="regUsername-hint" class="form-text visually-hidden">
+                                            Придумайте уникальный логин
+                                        </small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="regEmail" class="form-label">
+                                            Email 
+                                            <span class="text-danger" aria-label="обязательное поле">*</span>
+                                        </label>
+                                        <input 
+                                            type="email" 
+                                            class="form-control" 
+                                            id="regEmail" 
+                                            name="regEmail"
+                                            required 
+                                            aria-required="true"
+                                            aria-describedby="regEmail-hint"
+                                            autocomplete="email">
+                                        <small id="regEmail-hint" class="form-text visually-hidden">
+                                            Введите ваш email адрес
+                                        </small>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="regPassword" class="form-label">
+                                            Пароль 
+                                            <span class="text-danger" aria-label="обязательное поле">*</span>
+                                        </label>
+                                        <input 
+                                            type="password" 
+                                            class="form-control" 
+                                            id="regPassword" 
+                                            name="regPassword"
+                                            required 
+                                            aria-required="true"
+                                            aria-describedby="regPassword-hint"
+                                            autocomplete="new-password">
+                                        <small id="regPassword-hint" class="form-text visually-hidden">
+                                            Придумайте надёжный пароль
+                                        </small>
+                                    </div>
+                                    <button type="submit" class="btn btn-danger w-100" aria-label="Вступить в семью Ugly">
+                                        <span>Вступить в семью</span>
+                                    </button>
+                                </fieldset>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент страницы -->
+    <main id="main-content" class="container my-4">
+        <!-- Герой-блок: заголовок и подзаголовок страницы "О семье" -->
+        <section class="hero-section bg-dark text-white rounded-3 p-5 mb-5 position-relative overflow-hidden">
+            <div class="position-absolute top-0 end-0 w-50 h-100 opacity-25">
+                <div class="w-100 h-100" style="background: linear-gradient(45deg, transparent 70%, #dc3545 100%);"></div>
+            </div>
+            <div class="position-relative z-1 text-center">
+                <h1 class="display-4 fw-bold mb-3">О НАШЕЙ СЕМЬЕ</h1>
+                <p class="lead mb-4">Ugly Family - больше чем просто семья в Лос-Сантосе</p>
+            </div>
+        </section>
+
+        <!-- Раздел миссии и показателей -->
+        <section class="mb-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold mb-4">🎯 Наша миссия в Лос-Сантосе</h2>
+                    <p class="lead mb-4">Мы создаем самую влиятельную и сплоченную семью на Majestic RP. Наша цель - построить империю, где каждый член семьи может развиваться, зарабатывать и чувствовать себя частью чего-то большего.</p>
+                    <p>С момента основания в 2025 году мы прошли путь от небольшой группировки до одной из самых влиятельных семей Лос-Сантоса. Наши принципы - верность, уважение и развитие.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="row text-center">
+                                <div class="col-6 mb-4">
+                                    <div class="text-danger mb-2">
+                                        <i class="bi bi-building fs-1"></i>
+                                    </div>
+                                    <h4 class="fw-bold">15+</h4>
+                                    <p class="text-muted">Бизнесов</p>
+                                </div>
+                                <div class="col-6 mb-4">
+                                    <div class="text-danger mb-2">
+                                        <i class="bi bi-shield-check fs-1"></i>
+                                    </div>
+                                    <h4 class="fw-bold">100%</h4>
+                                    <p class="text-muted">Безопасность</p>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-danger mb-2">
+                                        <i class="bi bi-graph-up-arrow fs-1"></i>
+                                    </div>
+                                    <h4 class="fw-bold">$2M+</h4>
+                                    <p class="text-muted">Оборот в неделю</p>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-danger mb-2">
+                                        <i class="bi bi-award fs-1"></i>
+                                    </div>
+                                    <h4 class="fw-bold">Топ-5</h4>
+                                    <p class="text-muted">Рейтинг семьи</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел ценностей семьи -->
+        <section class="mb-5">
+            <h2 class="text-center fw-bold mb-5">🌟 Наши ценности</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <div class="text-danger mb-3">
+                                <i class="bi bi-heart-fill fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">🤝 Братство</h5>
+                            <p class="text-muted">Мы - семья. Всегда поддерживаем друг друга в игре и за ее пределами. Один за всех и все за одного!</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <div class="text-danger mb-3">
+                                <i class="bi bi-briefcase-fill fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">💼 Бизнес</h5>
+                            <p class="text-muted">Развиваем легальный и нелегальный бизнес в Лос-Сантосе. От автомастерской до ночных клубов.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <div class="text-danger mb-3">
+                                <i class="bi bi-rocket-takeoff-fill fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">🚀 Развитие</h5>
+                            <p class="text-muted">Постоянно растем и улучшаем наши владения. Новые предприятия, территории и возможности.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm h-100 text-center">
+                        <div class="card-body">
+                            <div class="text-danger mb-3">
+                                <i class="bi bi-star-fill fs-1"></i>
+                            </div>
+                            <h5 class="fw-bold">🎮 RP качество</h5>
+                            <p class="text-muted">Строго следуем правилам RolePlay. Качественная отыгрываем своих персонажей и ситуаций.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел сфер влияния/бизнес-направлений -->
+        <section class="mb-5">
+            <h2 class="text-center fw-bold mb-5">🏢 Сферы влияния</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="text-danger me-3">
+                                    <i class="bi bi-car-front-fill fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">🚗 Автобизнес</h5>
+                                </div>
+                            </div>
+                            <p class="text-muted">Контролируем несколько автомастерских и тюнинг-ателье по всему городу. Специализируемся на спортивных и люксовых автомобилях.</p>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Автомастерская на Стейшн-стрит</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Эксклюзивный автосалон</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Тюнинг-центр премиум класса</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="text-danger me-3">
+                                    <i class="bi bi-cup-straw fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">🍸 Ночная жизнь</h5>
+                                </div>
+                            </div>
+                            <p class="text-muted">Владеем самыми престижными заведениями ночного Лос-Сантоса. От элитных баров до модных ночных клубов.</p>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Ugly Club на Веспуччи</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Luxury Bar в центре города</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>VIP ресторан "Красный"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="text-danger me-3">
+                                    <i class="bi bi-shield-shaded fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">💊 Особые операции</h5>
+                                </div>
+                            </div>
+                            <p class="text-muted">Контролируем ключевые точки города и обеспечиваем безопасность наших предприятий. Работаем только с проверенными партнерами.</p>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Охрана территорий</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Логистические операции</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Специальные проекты</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="text-danger me-3">
+                                    <i class="bi bi-house-door-fill fs-2"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-0">🏢 Недвижимость</h5>
+                                </div>
+                            </div>
+                            <p class="text-muted">Инвестируем в элитную недвижимость Лос-Сантоса. От пентхаусов с видом на город до коммерческой недвижимости.</p>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Пентхаусы в центре</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Коммерческая недвижимость</li>
+                                <li><i class="bi bi-check-circle text-success me-2"></i>Земельные участки</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Призыв присоединиться к семье -->
+        <section class="mb-5">
+            <div class="card border-0 shadow-sm bg-danger text-white">
+                <div class="card-body p-5 text-center">
+                    <h3 class="fw-bold mb-3">Готов стать частью семьи Ugly?</h3>
+                    <p class="lead mb-4">Присоединяйся к нам и начни новую жизнь в Лос-Сантосе!</p>
+                    <button class="btn btn-light btn-lg" onclick="showAuthModal()" aria-label="Вступить в семью Ugly">
+                        <i class="bi bi-person-plus me-2" aria-hidden="true"></i>
+                        <span>Вступить в семью</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Личный кабинет авторизованного пользователя -->
+        <div id="userDashboard" class="d-none">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="bi bi-person-circle me-2"></i>Личный кабинет</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Игровой ник:</strong> <span id="userNickname"></span></p>
+                            <p><strong>Роль в семье:</strong> <span id="userRole"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Email:</strong> <span id="userEmail"></span></p>
+                            <p><strong>В семье с:</strong> <span id="userSince"></span></p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-danger mt-3" onclick="logout()">
+                        <i class="bi bi-box-arrow-right me-2"></i>Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Админ-панель: управление новостями, пользователями и статистикой -->
+        <div id="adminPanel" class="d-none">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h4 class="mb-0"><i class="bi bi-speedometer2 me-2"></i>Панель управления семьей</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs mb-4">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#postsManagement">
+                                <i class="bi bi-newspaper me-2"></i>Новости
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#usersManagement">
+                                <i class="bi bi-people me-2"></i>Члены семьи
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#messagesManagement">
+                                <i class="bi bi-envelope me-2"></i>Сообщения
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#statsManagement">
+                                <i class="bi bi-graph-up me-2"></i>Статистика
+                            </button>
+                        </li>
+                    </ul>
+                    
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="postsManagement">
+                            <div class="mb-4">
+                                <h5>Создать новость</h5>
+                                <form id="createPostForm" class="row g-3">
+                                    <div class="col-12">
+                                        <input type="text" class="form-control" placeholder="Заголовок новости" id="postTitle" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <select class="form-select" id="postCategory">
+                                            <option value="news">📰 Новости семьи</option>
+                                            <option value="events">🎉 Ивенты</option>
+                                            <option value="updates">🔄 Обновления</option>
+                                            <option value="announcements">📢 Объявления</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="4" placeholder="Текст новости..." id="postContent" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-danger">
+                                            <i class="bi bi-send me-2"></i>Опубликовать
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div id="adminPostsList">
+                                <!-- Admin posts will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="usersManagement">
+                            <div id="usersList">
+                                <!-- Users list will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="messagesManagement">
+                            <div id="messagesList">
+                                <!-- Messages will be loaded here -->
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="statsManagement">
+                            <div class="row g-4">
+                                <div class="col-md-3 col-6">
+                                    <div class="card text-center border-0 bg-light">
+                                        <div class="card-body">
+                                            <h3 class="text-danger fw-bold" id="statsUsers">0</h3>
+                                            <p class="text-muted mb-0">Членов семьи</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="card text-center border-0 bg-light">
+                                        <div class="card-body">
+                                            <h3 class="text-danger fw-bold" id="statsPosts">0</h3>
+                                            <p class="text-muted mb-0">Новостей</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="card text-center border-0 bg-light">
+                                        <div class="card-body">
+                                            <h3 class="text-danger fw-bold" id="statsAdmins">0</h3>
+                                            <p class="text-muted mb-0">Лидеров</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6">
+                                    <div class="card text-center border-0 bg-light">
+                                        <div class="card-body">
+                                            <h3 class="text-danger fw-bold" id="statsLikes">0</h3>
+                                            <p class="text-muted mb-0">Лайков</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold text-danger">UGLY FAMILY</h5>
+                    <p class="text-light-emphasis">Легендарная семья на Majestic RP. Мы строим империю в Лос-Сантосе и создаем историю вместе.</p>
+                </div>
+                <div class="col-lg-2">
+                    <h6 class="fw-bold">Навигация</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="./index.html" class="text-light-emphasis text-decoration-none">Главная</a></li>
+                        <li><a href="./about.html" class="text-light-emphasis text-decoration-none">О семье</a></li>
+                        <li><a href="./news.html" class="text-light-emphasis text-decoration-none">Новости</a></li>
+                        <li><a href="./contacts.html" class="text-light-emphasis text-decoration-none">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold">Контакты</h6>
+                    <ul class="list-unstyled text-light-emphasis">
+                        <li><i class="bi bi-discord me-2"></i>Discord: UglyFamily</li>
+                        <li><i class="bi bi-server me-2"></i>Сервер: 15 Phoenix</li>
+                        <li><i class="bi bi-geo-alt me-2"></i>Город: Лос-Сантос</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold">Присоединяйся</h6>
+                    <p class="text-light-emphasis">Стань частью нашей семьи и начни новую жизнь в Лос-Сантосе!</p>
+                    <button class="btn btn-outline-light btn-sm" onclick="showAuthModal()" aria-label="Вступить в семью Ugly">
+                        <i class="bi bi-person-plus me-1" aria-hidden="true"></i>
+                        <span>Вступить</span>
+                    </button>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center text-light-emphasis">
+                <small>&copy; 2025 UGLY FAMILY. Majestic RP. Все права защищены.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение JS Bootstrap (bundle с Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Скрипты проекта -->
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

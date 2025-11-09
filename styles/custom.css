@@ -1,0 +1,1237 @@
+/* Пользовательские стили проекта Ugly Family */
+/* Практическое занятие №15: Комбинирование методов адаптивной вёрстки */
+
+:root {
+    color-scheme: light dark;
+    --ugly-red: #dc3545;
+    --ugly-dark: #1a1a1a;
+    --ugly-light: #f8f9fa;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-2xl: 3rem;
+}
+
+/* Базовый каркас страницы */
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #0b1020; /* Контрастность ~12:1 с фоном #f8fafc - соответствует WCAG AA */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Фон для html элемента */
+html {
+    background-color: #f8fafc;
+    transition: background-color 0.3s ease;
+}
+
+/* Фон для светлой темы */
+[data-bs-theme="light"] html,
+[data-bs-theme="light"] body {
+    background-color: #f8fafc;
+    color: #0b1020;
+}
+
+/* Фон для тёмной темы */
+[data-bs-theme="dark"] html,
+[data-bs-theme="dark"] body {
+    background-color: #1a1a1a;
+    color: #f8f9fa;
+}
+
+.page {
+    min-height: 100vh;  /* фолбэк для старых браузеров */
+    min-height: 100svh; /* стабильный минимум: высота экрана с панелями */
+    min-height: 100dvh; /* на новых браузерах — актуальная видимая высота */
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Skip-link для доступности */
+.skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: -100%;
+    z-index: 10000;
+    padding: .5rem .75rem;
+    background: #111;
+    color: #fff;
+    border-radius: .5rem;
+    text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    inset-block-start: 1rem;
+}
+
+/* Видимый фокус */
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+a, button, input, textarea {
+    outline-offset: 2px;
+}
+
+/* Крупные цели на устройствах с pointer:coarse */
+@media (pointer: coarse) {
+    a, button, .nav-link {
+        min-height: 44px;
+        padding: .75rem 1rem;
+    }
+}
+
+/* Sticky-хедер с безопасными областями (вырезы) */
+.navbar {
+    position: sticky;
+    top: 0;
+    /* Прибавки для вырезов/жестовых панелей — только где они есть */
+    padding-top: calc(.75rem + env(safe-area-inset-top));
+    padding-bottom: .75rem;
+    padding-left: calc(var(--space-md, 1rem) + env(safe-area-inset-left));
+    padding-right: calc(var(--space-md, 1rem) + env(safe-area-inset-right));
+    z-index: 100;
+    isolation: isolate; /* свой контекст для теней/фильтров */
+}
+
+/* Плавные размеры с clamp() */
+.section-title,
+h1, h2, h3 {
+    font-size: clamp(1.5rem, 1.1rem + 2vw, 2rem);
+}
+
+.hero__greeting,
+.lead {
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.8rem);
+}
+
+main {
+    padding-inline: clamp(.75rem, .5rem + 1vw, 2rem);
+}
+
+/* Grid-сетка для карточек с auto-fit и minmax */
+.projects-preview,
+.news-grid,
+.row.g-4 {
+    margin-block: var(--space-2xl, 3rem);
+}
+
+.projects-preview__grid,
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-lg, 1.5rem);
+}
+
+.project-card,
+.card {
+    min-width: 0; /* разрешаем контенту ужиматься */
+}
+
+.project-card__title,
+.project-card__description,
+.card-title,
+.card-text {
+    overflow-wrap: anywhere;
+}
+
+/* Контейнерные запросы (CQ) для компонентов */
+@supports (container-type: inline-size) {
+    .projects-area,
+    .news-area {
+        container-type: inline-size;
+        container-name: projects;
+    }
+    
+    /* Когда КОНТЕЙНЕР шире 640px — 2 колонки */
+    @container projects (min-width: 640px) {
+        .projects-list,
+        .news-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    
+    /* Когда шире 960px — 3 колонки */
+    @container projects (min-width: 960px) {
+        .projects-list,
+        .news-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}
+
+/* Доступность: снижение движения */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Доступность: повышенный контраст */
+@media (prefers-contrast: more) {
+    .btn,
+    .card {
+        box-shadow: inset 0 0 0 2px #fff;
+    }
+}
+
+/* Visually hidden для скрытых элементов */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Screen reader only - скрытый текст для скринридеров */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Улучшенные стили фокуса для доступности */
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Стили для модального окна - доступность */
+.modal[role="dialog"] {
+    outline: none;
+}
+
+.modal[role="dialog"]:focus {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Скрытие контента за модалкой от скринридера */
+[aria-hidden="true"]:not(.modal):not(.modal-backdrop) {
+    display: none;
+}
+
+/* Стили для форм - доступность */
+fieldset {
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Индикаторы обязательных полей */
+.form-label .text-danger[aria-label] {
+    font-weight: bold;
+}
+
+/* Улучшенные стили для инпутов с ошибками */
+.form-control:invalid:not(:placeholder-shown) {
+    border-color: #dc3545;
+    padding-right: calc(1.5em + 0.75rem);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 3.6 .4.4.4-.4m0 4.8-.4-.4-.4.4'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right calc(0.375em + 0.1875rem) center;
+    background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+}
+
+.form-control:invalid:not(:placeholder-shown):focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+/* ARIA live regions для динамического контента */
+[role="status"][aria-live] {
+    position: relative;
+}
+
+/* ARIA live regions - политичный режим (объявления не прерывают текущую речь) */
+[aria-live="polite"] {
+    position: relative;
+}
+
+/* ARIA live regions - настойчивый режим (объявления прерывают текущую речь) */
+[aria-live="assertive"] {
+    position: relative;
+}
+
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Safe-area в футере (жестовая панель) */
+.footer {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* Плавные поля секций */
+.section,
+main {
+    padding-inline: clamp(1rem, calc(.5rem + 1vw), 2rem);
+}
+
+/* Кнопки: минимальная зона клика 44px (WCAG) */
+.btn {
+    padding-block: max(.5rem, calc((44px - 1em) / 2));
+}
+
+/* Герой-блок: улучшения внешнего вида */
+.hero-section {
+    background: linear-gradient(135deg, var(--ugly-dark) 0%, #2d1b1b 100%) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(220,53,69,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+}
+
+/* Карточки: эффекты наведения */
+.card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Кнопки: стили для .btn-danger */
+.btn-danger {
+    background: linear-gradient(135deg, var(--ugly-red), #c82333);
+    border: none;
+    font-weight: 500;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #c82333, #a71e2a);
+    transform: translateY(-1px);
+}
+
+/* Навбар: улучшения внешнего вида */
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    color: var(--ugly-red) !important;
+}
+
+.nav-link.active {
+    color: var(--ugly-red) !important;
+    font-weight: 600;
+}
+
+/* Переключатель темы (CSS-переменные для светлой и тёмной темы) */
+
+/* Светлая тема (по умолчанию) */
+[data-bs-theme="light"] {
+    --bs-body-bg: #f8fafc;
+    --bs-body-color: #0b1020;
+    background-color: #f8fafc;
+    color: #0b1020;
+}
+
+[data-bs-theme="light"] .card {
+    --bs-card-bg: #fff;
+    --bs-card-border-color: #dee2e6;
+}
+
+/* Тёмная тема */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #1a1a1a;
+    --bs-body-color: #f8f9fa;
+    background-color: #1a1a1a;
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .card {
+    --bs-card-bg: #2d2d2d;
+    --bs-card-border-color: #404040;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #2d2d2d !important;
+}
+
+/* ============================================
+   Красивый переключатель темы
+   ============================================ */
+
+/* Плавный переход для всего документа при смене темы */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Контейнер переключателя темы */
+.theme-toggle-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 10;
+}
+
+/* Адаптивность переключателя темы */
+@media (max-width: 768px) {
+    .theme-toggle-btn {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .theme-toggle-btn i {
+        font-size: 1.2rem;
+    }
+}
+
+/* Красивый переключатель темы */
+.theme-toggle {
+    position: relative;
+    width: 60px;
+    height: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.theme-toggle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+/* Иконки внутри переключателя */
+.theme-toggle::after {
+    content: '🌙';
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    z-index: 1;
+}
+
+[data-bs-theme="dark"] .theme-toggle::after {
+    content: '☀️';
+    left: 38px;
+    opacity: 1;
+}
+
+/* Состояние темной темы */
+[data-bs-theme="dark"] .theme-toggle {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+[data-bs-theme="dark"] .theme-toggle::before {
+    left: 34px;
+    background: #ffd700;
+    box-shadow: 0 2px 8px rgba(255, 215, 0, 0.5);
+}
+
+/* Кнопка переключателя темы с эффектом стекла */
+.theme-toggle-btn {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+.theme-toggle-btn:focus-visible {
+    outline: 2px solid #dc3545;
+    outline-offset: 2px;
+}
+
+/* Эффект свечения при наведении */
+.theme-toggle-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 50%;
+}
+
+.theme-toggle-btn:hover::before {
+    opacity: 1;
+}
+
+/* Анимация при наведении */
+.theme-toggle-btn:hover {
+    transform: scale(1.1) rotate(15deg);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 5px 25px rgba(220, 53, 69, 0.5);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Иконка внутри кнопки */
+.theme-toggle-btn i {
+    font-size: 1.3rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Анимация иконки при наведении */
+.theme-toggle-btn:hover i {
+    transform: rotate(180deg) scale(1.2);
+    color: #fff;
+}
+
+/* Стили для темной темы */
+[data-bs-theme="dark"] .theme-toggle-btn {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .theme-toggle-btn:hover {
+    box-shadow: 0 5px 25px rgba(255, 215, 0, 0.5);
+    background: rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 215, 0, 0.4);
+}
+
+[data-bs-theme="dark"] .theme-toggle-btn i {
+    color: rgba(255, 215, 0, 0.9);
+}
+
+[data-bs-theme="dark"] .theme-toggle-btn:hover i {
+    color: #ffd700;
+}
+
+
+/* Плавные переходы для основных элементов при смене темы */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Исключения для элементов, которым не нужны переходы */
+img, svg, video, canvas, iframe {
+    transition: none;
+}
+
+/* Псевдоэлементы не должны иметь переходы */
+*::before, *::after {
+    transition: none;
+}
+
+/* Дополнительные переходы для интерактивных элементов */
+button, a, .card, .navbar, .modal {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Эффект пульсации при клике на переключатель */
+.theme-toggle-btn:active {
+    transform: scale(0.95) rotate(15deg);
+}
+
+/* Плавная анимация при клике */
+.theme-toggle-btn:active i {
+    transform: rotate(360deg) scale(1.3);
+}
+
+/* Улучшенные стили для темной темы */
+[data-bs-theme="dark"] {
+    color-scheme: dark;
+}
+
+/* Навигационная панель в темной теме */
+[data-bs-theme="dark"] .navbar {
+    background-color: #0d1117 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-bs-theme="dark"] .navbar-brand,
+[data-bs-theme="dark"] .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+[data-bs-theme="dark"] .nav-link:hover {
+    color: #dc3545 !important;
+}
+
+[data-bs-theme="dark"] .nav-link.active {
+    color: #dc3545 !important;
+}
+
+/* Герой-блок в темной теме */
+[data-bs-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 100%) !important;
+    color: #fff !important;
+}
+
+/* Карточки в темной теме */
+[data-bs-theme="dark"] .card {
+    background-color: #1e1e1e;
+    border-color: #333;
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .card-header {
+    background-color: #2d2d2d;
+    border-bottom-color: #404040;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .card-body {
+    color: #f8f9fa;
+}
+
+/* Модальные окна в темной теме */
+[data-bs-theme="dark"] .modal-content {
+    background-color: #1e1e1e;
+    border-color: #333;
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .modal-header {
+    background-color: #2d2d2d;
+    border-bottom-color: #404040;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .modal-body {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .modal-footer {
+    background-color: #2d2d2d;
+    border-top-color: #404040;
+}
+
+/* Формы в темной теме */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select {
+    background-color: #2d2d2d;
+    border-color: #404040;
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .form-control:focus,
+[data-bs-theme="dark"] .form-select:focus {
+    background-color: #2d2d2d;
+    border-color: #dc3545;
+    color: #f8f9fa;
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+[data-bs-theme="dark"] .form-label {
+    color: #f8f9fa;
+}
+
+/* Подвал в темной теме */
+[data-bs-theme="dark"] footer {
+    background-color: #0d1117 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] footer h5,
+[data-bs-theme="dark"] footer h6 {
+    color: #fff;
+}
+
+/* Табы в темной теме */
+[data-bs-theme="dark"] .nav-tabs {
+    border-bottom-color: #404040;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    border-color: transparent;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link:hover {
+    border-color: #404040;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link.active {
+    background-color: #1e1e1e;
+    border-color: #404040 #404040 #1e1e1e;
+    color: #dc3545;
+}
+
+/* Таблицы в темной теме */
+[data-bs-theme="dark"] .table {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: #2d2d2d;
+}
+
+/* Разделители в темной теме */
+[data-bs-theme="dark"] hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    opacity: 1;
+}
+
+/* Дополнительные улучшения для темной темы */
+[data-bs-theme="dark"] .text-muted {
+    color: #adb5bd !important;
+}
+
+[data-bs-theme="dark"] .bg-dark {
+    background-color: #0d1117 !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: #2d2d2d !important;
+}
+
+/* Кнопки в темной теме */
+[data-bs-theme="dark"] .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger:hover {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+}
+
+/* Бейджи в темной теме */
+[data-bs-theme="dark"] .badge {
+    color: #fff;
+}
+
+/* Списки в темной теме */
+[data-bs-theme="dark"] .list-unstyled a {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+[data-bs-theme="dark"] .list-unstyled a:hover {
+    color: #fff;
+}
+
+/* Дропдаун меню в темной теме */
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
+[data-bs-theme="dark"] .dropdown-item {
+    color: #f8f9fa;
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover {
+    background-color: #2d2d2d;
+    color: #fff;
+}
+
+[data-bs-theme="dark"] .dropdown-divider {
+    border-color: #404040;
+}
+
+/* Текст в темной теме */
+[data-bs-theme="dark"] .text-light-emphasis {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-bs-theme="dark"] .lead {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
+[data-bs-theme="dark"] h6 {
+    color: #fff;
+}
+
+/* Плавное появление элементов при загрузке */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Новости: стили карточек */
+.news-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.news-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.news-category {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--ugly-red);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Состояние загрузки и спиннер */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.spinner {
+    width: 2rem;
+    height: 2rem;
+}
+
+/* Уведомления: позиционирование */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1060;
+    min-width: 300px;
+}
+
+/* Адаптив: улучшения на мобильных */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1rem !important;
+        text-align: center;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+    
+    .navbar-nav {
+        text-align: center;
+        margin: 1rem 0;
+    }
+}
+
+/* Анимации: класс и keyframes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ugly-red);
+    border-radius: 4px;
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-track {
+    background: #2d2d2d;
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #dc3545;
+}
+
+/* ============================================
+   Практическое занятие №16: Адаптивные изображения
+   ============================================ */
+
+/* Техника 1: Базовое адаптивное изображение */
+.responsive-img,
+.responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius, 8px);
+}
+
+/* Техника 2: Picture element - стили такие же как у базового */
+picture {
+    display: block;
+}
+
+picture img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Техника 3: Разные изображения для разных экранов - работает через HTML */
+
+/* Техника 4: Retina display поддержка */
+.retina-img,
+.retina-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    display: block;
+}
+
+/* Техника 5: Object-fit свойства */
+.object-fit-cover {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.object-fit-contain {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    background: #f1f5f9;
+}
+
+.object-fit-fill {
+    object-fit: fill;
+    width: 100%;
+    height: 100%;
+}
+
+/* Демонстрация object-fit */
+.object-fit-demo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.object-fit-item {
+    text-align: center;
+}
+
+.object-fit-item img {
+    width: 100%;
+    height: 200px;
+    border: 2px solid var(--border-color, #e2e8f0);
+    border-radius: var(--radius, 8px);
+    margin-bottom: 0.5rem;
+}
+
+/* Техника 6: Адаптивная галерея */
+.gallery-grid,
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.gallery-item,
+.gallery__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius, 8px);
+    aspect-ratio: 16/9;
+}
+
+.gallery-img,
+.gallery__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+    display: block;
+}
+
+.gallery__image-container {
+    overflow: hidden;
+    border-radius: var(--radius, 8px);
+}
+
+.gallery-item:hover .gallery-img,
+.gallery__item:hover .gallery__image {
+    transform: scale(1.05);
+}
+
+/* Адаптивные карточки с изображениями */
+.news-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Lazy loading */
+.lazy {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lazy-loaded {
+    opacity: 1;
+}
+
+img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* Адаптивность для разных экранов */
+@media (max-width: 768px) {
+    .gallery-grid,
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .gallery-img,
+    .gallery__image {
+        height: 150px;
+    }
+    
+    .news-card-img {
+        height: 150px;
+    }
+    
+    .avatar-img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .object-fit-demo {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .object-fit-item img {
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .gallery-grid,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Поддержка высоких экранов */
+@media (min-height: 800px) and (min-width: 1200px) {
+    .gallery-img,
+    .gallery__image {
+        height: 250px;
+    }
+}
+
+/* Поддержка prefers-reduced-motion для изображений */
+@media (prefers-reduced-motion: reduce) {
+    .gallery-img,
+    .gallery__image,
+    .news-card-img {
+        transition: none;
+    }
+    
+    .gallery-item:hover .gallery-img,
+    .gallery__item:hover .gallery__image {
+        transform: none;
+    }
+}
+
+/* Адаптивность для печати */
+@media print {
+    .gallery-grid,
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .gallery-img,
+    .gallery__image {
+        height: auto;
+        max-height: 200px;
+    }
+}
+
+/* ============================================
+   Практическое занятие №18: Lighthouse и доступность
+   ============================================ */
+
+/* Улучшение контрастности для доступности (Lighthouse требование) */
+/* text-muted должен иметь контрастность минимум 4.5:1 */
+.text-muted {
+    color: #6c757d !important; /* Контрастность ~4.5:1 с белым фоном - соответствует WCAG AA */
+}
+
+/* text-light-emphasis должен иметь достаточную контрастность */
+.text-light-emphasis {
+    color: rgba(255, 255, 255, 0.85) !important; /* Контрастность ~4.5:1 с тёмным фоном */
+}
+
+/* Улучшение контрастности для ссылок в footer */
+footer a {
+    color: rgba(255, 255, 255, 0.85) !important; /* Контрастность ~4.5:1 с тёмным фоном */
+    text-decoration: underline;
+}
+
+footer a:hover,
+footer a:focus {
+    color: #fff !important; /* Контрастность ~21:1 с тёмным фоном */
+    text-decoration: underline;
+}
+
+/* Улучшение контрастности для текста на тёмном фоне */
+.bg-dark,
+.bg-danger {
+    color: #fff; /* Контрастность ~21:1 с тёмным фоном */
+}
+
+/* Улучшение контрастности для иконок */
+.text-danger {
+    color: #dc3545 !important; /* Контрастность ~4.5:1 с белым фоном */
+}
+
+/* Улучшение контрастности для кнопок */
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.75);
+    color: #fff;
+}
+
+/* Улучшение контрастности для карточек на тёмном фоне */
+.bg-dark .text-muted,
+.bg-danger .text-muted {
+    color: rgba(255, 255, 255, 0.75) !important; /* Контрастность ~4.5:1 с тёмным фоном */
+}
